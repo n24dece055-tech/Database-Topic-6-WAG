@@ -49,7 +49,7 @@ CREATE TABLE SupplierOrder (
         FOREIGN KEY (SupplierID) REFERENCES Supplier(SupplierID), 
         FOREIGN KEY (WarehouseID) REFERENCES Warehouse(WarehouseID)
 ) ENGINE=InnoDB;
-
+-- donng sp trong cung 1 don dac hang
 CREATE TABLE SupplierOrderItem (
         SupplierOrderItemID VARCHAR(15) PRIMARY KEY, 
         SupplierOrderID VARCHAR(15) NOT NULL, 
@@ -75,7 +75,7 @@ CREATE TABLE Shipment (
         CHECK (ActualArrival IS NULL OR (Status = 'Arrived' AND DATE(ActualArrival) >= ShipmentDate)),
         FOREIGN KEY (SupplierOrderID) REFERENCES SupplierOrder(SupplierOrderID)
 ) ENGINE=InnoDB;
-
+-- 1 dong hang trong 1 chuyen van chuyeen
 CREATE TABLE ShipmentItem (
         ShipmentItemID VARCHAR(15) PRIMARY KEY, 
         ShipmentID VARCHAR(15) NOT NULL, 
@@ -118,7 +118,7 @@ CREATE TABLE Inventory (
         FOREIGN KEY (WarehouseID) REFERENCES Warehouse(WarehouseID),
         FOREIGN KEY (ProductID) REFERENCES Product(ProductID)
 ) ENGINE=InnoDB;
-
+-- bien dong ton kho
 CREATE TABLE StockMovement (
         MovementID VARCHAR(15) PRIMARY KEY, 
         QuantityDelta DECIMAL(12,2) NOT NULL CHECK (QuantityDelta <> 0),
